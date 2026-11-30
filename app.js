@@ -59,6 +59,8 @@ let micContext = null;
 let micFrame = null;
 let micTimeout = null;
 let micGeneration = 0;
+let musicSuspendedForMic = false;
+let resumeMusicAfterMic = false;
 function stopMic() {
   micGeneration++;
   if(micFrame !== null) cancelAnimationFrame(micFrame);
@@ -68,6 +70,11 @@ function stopMic() {
   micStream = null; micContext = null; micFrame = null;
   $('mic-button').disabled = false;
   $('mic-button').textContent = '用麥克風吹蠟燭';
+  musicSuspendedForMic = false;
+  if(resumeMusicAfterMic) {
+    resumeMusicAfterMic = false;
+    if(!document.hidden && musicWanted) playMusic();
+  }
 }
 function blowCandles() {
   if(blown) return;
@@ -102,6 +109,9 @@ $('mic-button').addEventListener('click', async () => {
   if(micStream) {stopMic();$('wish-status').textContent='已關閉麥克風，也可以按鈕許願。';return;}
   if(!navigator.mediaDevices?.getUserMedia) { $('wish-status').textContent='此瀏覽器無法使用麥克風，請按「許願，吹熄蠟燭」。';return; }
   $('mic-button').disabled=true;
+  musicSuspendedForMic = true;
+  resumeMusicAfterMic = musicWanted && (!birthdaySong.paused || musicLoading);
+  pauseMusic(false);
   $('wish-status').textContent='請在瀏覽器提示中選擇是否允許麥克風；也可拒絕並使用按鈕。';
   const generation=++micGeneration;
   try {
@@ -134,40 +144,79 @@ $('mic-button').addEventListener('click', async () => {
   }
 });
 
-// Original, quiet synthesized score; no external audio requests or autoplay.
-let musicContext=null, musicTimer=null, musicOn=false, musicGeneration=0;
-const notes=[261.63,329.63,392,493.88,440,392,329.63,293.66];
-let noteIndex=0;
+// The supplied recording replaces the synthesized score. Respect browser autoplay
+// policy and the visitor's explicit pause; never restart just because they click.
+const birthdaySong = $('birthday-song');
+birthdaySong.volume = 0.55;
+let musicWanted = true, musicGeneration = 0, musicLoading = false;
+let autoplayBlocked = false, resumeWhenVisible = false;
 function setSoundUI(on) {
-  $('sound-toggle').setAttribute('aria-pressed',String(on));
-  $('sound-toggle').setAttribute('aria-label',on?'關閉原創星空音樂':'開啟原創星空音樂');
-  $('sound-label').textContent=on?'聲音開啟':'聲音關閉';
+  for(const id of ['sound-toggle','song-play']) {
+    $(id).setAttribute('aria-pressed',String(on));
+    $(id).setAttribute('aria-label',`${on?'暫停':'播放'}生日歌曲〈君の歩幅で〉`);
+  }
+  $('sound-label').textContent = on ? '音樂開啟' : '播放歌曲';
+  $('song-icon').textContent = on ? 'Ⅱ' : '▶';
 }
-function stopMusic() {
-  musicGeneration++;clearInterval(musicTimer);musicTimer=null;musicOn=false;
-  if(musicContext && musicContext.state!=='closed') musicContext.close().catch(()=>{});
-  musicContext=null; setSoundUI(false);
+function pauseMusic(rememberChoice = true) {
+  if(rememberChoice) {musicWanted = false;resumeWhenVisible = false;}
+  musicGeneration++;musicLoading = false;birthdaySong.pause();setSoundUI(false);
+  $('song-status').textContent = '已暫停，想聽的時候再按播放。';
 }
-$('sound-toggle').addEventListener('click',async()=>{
-  if(musicOn){stopMusic();return;}
-  const AudioCtx=window.AudioContext||window.webkitAudioContext;
-  if(!AudioCtx){$('sound-label').textContent='此瀏覽器無音效';return;}
+async function playMusic() {
+  if(musicSuspendedForMic || musicLoading || document.hidden) return;
+  musicWanted = true;musicLoading = true;
   const generation=++musicGeneration;
+  $('song-status').textContent = '正在載入〈君の歩幅で〉…';
   try {
-    musicContext=new AudioCtx();await musicContext.resume();
-    if(generation!==musicGeneration)return;
-    musicOn=true;setSoundUI(true);
-    const play=()=>{
-      if(!musicOn||!musicContext)return;
-      const context=musicContext,t=context.currentTime;
-      const gain=context.createGain();gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.045,t+.1);gain.gain.exponentialRampToValueAtTime(.0001,t+2.4);gain.connect(context.destination);
-      [notes[noteIndex%notes.length],notes[noteIndex%notes.length]/2].forEach(freq=>{const oscillator=context.createOscillator();oscillator.type='sine';oscillator.frequency.value=freq;oscillator.connect(gain);oscillator.start(t);oscillator.stop(t+2.5);});noteIndex++;
-    };
-    play();musicTimer=setInterval(play,1800);
-  } catch {stopMusic();$('sound-label').textContent='音效暫不可用';}
+    await birthdaySong.play();
+    if(generation!==musicGeneration) return;
+    musicLoading = false;autoplayBlocked = false;setSoundUI(true);
+    $('song-status').textContent = '正在播放 · 這首歌，陪妳走過生日旅程。';
+  } catch(error) {
+    if(generation!==musicGeneration) return;
+    musicLoading = false;setSoundUI(false);
+    if(error.name === 'NotAllowedError') {
+      autoplayBlocked = true;
+      $('song-status').textContent = '點一下播放，或開啟生日旅程，讓音樂陪妳。';
+    } else {
+      autoplayBlocked = false;
+      $('song-status').textContent = '歌曲暫時無法播放，請再按一次播放。';
+    }
+  }
+}
+function toggleMusic() {
+  if(!birthdaySong.paused || musicLoading) pauseMusic(); else playMusic();
+}
+$('sound-toggle').addEventListener('click',toggleMusic);
+$('song-play').addEventListener('click',toggleMusic);
+birthdaySong.addEventListener('playing',()=>{
+  if(!musicWanted || musicSuspendedForMic || document.hidden) {birthdaySong.pause();return;}
+  musicLoading = false;autoplayBlocked = false;setSoundUI(true);
+  $('song-status').textContent = '正在播放 · 這首歌，陪妳走過生日旅程。';
 });
-document.addEventListener('visibilitychange',()=>{if(document.hidden){const active=micStream!==null;stopMic();stopMusic();if(active&&!blown)$('wish-status').textContent='離開頁面時已關閉麥克風。';}});
-addEventListener('pagehide',()=>{stopMic();stopMusic();});
+birthdaySong.addEventListener('pause',()=>setSoundUI(false));
+birthdaySong.addEventListener('error',()=>{
+  musicLoading = false;setSoundUI(false);
+  $('song-status').textContent = '歌曲暫時無法載入，請稍後再試。';
+});
+document.addEventListener('click',event=>{
+  if(!musicWanted || !autoplayBlocked || !birthdaySong.paused || musicSuspendedForMic) return;
+  if(event.target.closest('#sound-toggle,#song-play,#mic-button')) return;
+  playMusic();
+},{passive:true});
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden) {
+    resumeWhenVisible = musicWanted && (!birthdaySong.paused || resumeMusicAfterMic || musicLoading);
+    const active=micStream!==null;stopMic();pauseMusic(false);
+    if(active&&!blown)$('wish-status').textContent='離開頁面時已關閉麥克風。';
+  } else if(resumeWhenVisible && musicWanted) {
+    resumeWhenVisible = false;playMusic();
+  }
+});
+addEventListener('pagehide',()=>{stopMic();pauseMusic(false);});
+addEventListener('pageshow',event=>{if(event.persisted && musicWanted)playMusic();});
+playMusic();
 
 $('secret-star').addEventListener('click',()=>{
   const open=$('secret-star').getAttribute('aria-expanded')==='true';

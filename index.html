@@ -8,16 +8,17 @@
   <meta name="description" content="給尼尼的一場生日限定電影。十年青春，星光如初。12.10，生日快樂。">
   <title>十年青春・星光如初｜給尼尼的生日電影</title>
   <link rel="icon" href="assets/star.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=birthday-song-1">
+  <script src="app.js?v=birthday-song-1" defer></script>
 </head>
 <body>
+<audio id="birthday-song" src="assets/birthday-song.m4a" autoplay loop preload="auto" aria-label="生日歌曲：君の歩幅で"></audio>
 <a class="skip" href="#main">跳到生日故事</a>
 <div id="reading-progress" aria-hidden="true"></div>
 <header class="topbar">
   <a class="wordmark" href="#prologue" aria-label="回到序幕">NINI <span>／</span> 12.10</a>
   <nav aria-label="主要導覽"><a href="#youth">青春</a><a href="#letter">生日信</a><a href="#wish">許願</a><a href="#keepsake">珍藏</a></nav>
-  <button class="sound-toggle" id="sound-toggle" aria-pressed="false" aria-label="開啟原創星空音樂"><span aria-hidden="true">♫</span> <span id="sound-label">聲音關閉</span></button>
+  <button class="sound-toggle" id="sound-toggle" aria-pressed="false" aria-label="播放生日歌曲〈君の歩幅で〉"><span aria-hidden="true">♫</span> <span id="sound-label">播放歌曲</span></button>
 </header>
 <main id="main">
   <section class="hero section" id="prologue" aria-labelledby="hero-title">
@@ -28,6 +29,10 @@
       <p class="hero-english">Ten years of youth.<br> A sky full of wishes for you.</p>
       <p class="hero-intro">把十年的喜歡，藏進一場溫柔的電影。<br>這一次，妳是故事裡的光。</p>
       <a class="button primary" href="#youth">開啟妳的生日旅程 <span aria-hidden="true">↗</span></a>
+      <div class="song-player" aria-label="生日歌曲播放器">
+        <button id="song-play" class="song-play" type="button" aria-pressed="false" aria-label="播放生日歌曲〈君の歩幅で〉"><span id="song-icon" aria-hidden="true">▶</span></button>
+        <div><p class="song-name">生日配樂 · <span lang="ja">君の歩幅で</span></p><p id="song-status" class="song-status" role="status">正在準備這首送給妳的歌…</p></div>
+      </div>
       <div class="hero-date"><span>DECEMBER <strong>10</strong></span><span>生日限定 · 為尼尼而映<br><span id="birthday-countdown">願每一年，都有新的星光。</span></span></div>
     </div>
     <figure class="hero-art">
