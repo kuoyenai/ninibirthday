@@ -168,7 +168,7 @@ let resumeWhenVisible = false;
 function setSoundUI(on) {
   for(const id of ['sound-toggle','song-play','lyrics-play']) {
     $(id).setAttribute('aria-pressed',String(on));
-    $(id).setAttribute('aria-label',`${on?'暫停':'播放'}生日歌曲〈君の歩幅で〉`);
+    $(id).setAttribute('aria-label',`${on?'暫停':'播放'}生日歌曲〈あの日の星、これからの君〉`);
   }
   $('sound-label').textContent = on ? '音樂開啟' : '播放歌曲';
   $('song-icon').src = `assets/icons/${on?'pause':'play'}.svg`;
@@ -183,7 +183,7 @@ async function playMusic({fromGesture = false} = {}) {
   if(musicSuspendedForMic || (musicLoading && !fromGesture) || document.hidden) return;
   musicWanted = true;musicLoading = true;
   const generation=++musicGeneration;
-  $('song-status').textContent = '正在載入〈君の歩幅で〉…';
+  $('song-status').textContent = '正在載入〈あの日の星、これからの君〉…';
   try {
     await birthdaySong.play();
     if(generation!==musicGeneration) return;

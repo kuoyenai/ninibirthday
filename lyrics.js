@@ -75,7 +75,7 @@
   });
   for(const name of ['timeupdate','seeked','durationchange','playing','pause','ended'])audio.addEventListener(name,()=>sync());
 
-  fetch('assets/song-lyrics.json?v=lyrics-1').then(response=>{
+  fetch('assets/song-lyrics.json?v=lyrics-2').then(response=>{
     if(!response.ok)throw new Error('Lyrics unavailable');
     return response.json();
   }).then(data=>{

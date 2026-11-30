@@ -10,18 +10,18 @@
   <link rel="icon" href="assets/star.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=mobile-polish-1">
   <link rel="stylesheet" href="mobile.css?v=mobile-polish-1">
-  <link rel="stylesheet" href="lyrics.css?v=lyrics-1">
-  <script src="app.js?v=lyrics-1" defer></script>
-  <script src="lyrics.js?v=lyrics-1" defer></script>
+  <link rel="stylesheet" href="lyrics.css?v=lyrics-2">
+  <script src="app.js?v=lyrics-2" defer></script>
+  <script src="lyrics.js?v=lyrics-2" defer></script>
 </head>
 <body>
-<audio id="birthday-song" src="assets/birthday-song.m4a" autoplay loop preload="auto" aria-label="生日歌曲：君の歩幅で"></audio>
+<audio id="birthday-song" src="assets/birthday-song.m4a" autoplay loop preload="auto" aria-label="生日歌曲：あの日の星、これからの君"></audio>
 <a class="skip" href="#main">跳到生日故事</a>
 <div id="reading-progress" aria-hidden="true"></div>
 <header class="topbar">
   <a class="wordmark" href="#prologue" aria-label="回到序幕">NINI <span>／</span> 12.10</a>
   <nav aria-label="主要導覽"><a href="#youth">青春</a><a href="#letter">生日信</a><a href="#wish">許願</a><a href="#keepsake">珍藏</a></nav>
-  <button class="sound-toggle" id="sound-toggle" aria-pressed="false" aria-label="播放生日歌曲〈君の歩幅で〉"><img class="icon" src="assets/icons/music.svg" alt="" aria-hidden="true" width="20" height="20"> <span id="sound-label">播放歌曲</span></button>
+  <button class="sound-toggle" id="sound-toggle" aria-pressed="false" aria-label="播放生日歌曲〈あの日の星、これからの君〉"><img class="icon" src="assets/icons/music.svg" alt="" aria-hidden="true" width="20" height="20"> <span id="sound-label">播放歌曲</span></button>
 </header>
 <main id="main">
   <section class="hero section" id="prologue" aria-labelledby="hero-title">
@@ -33,8 +33,8 @@
       <p class="hero-intro">把十年的喜歡，藏進一場溫柔的電影。<br>這一次，妳是故事裡的光。</p>
       <a class="button primary" href="#youth">開啟妳的生日旅程 <img class="icon" src="assets/icons/arrow-diagonal.svg" alt="" aria-hidden="true" width="20" height="20"></a>
       <div class="song-player" aria-label="生日歌曲播放器">
-        <button id="song-play" class="song-play" type="button" aria-pressed="false" aria-label="播放生日歌曲〈君の歩幅で〉"><img id="song-icon" class="icon" src="assets/icons/play.svg" alt="" aria-hidden="true" width="20" height="20"></button>
-        <div><p class="song-name">生日配樂 · <span lang="ja">君の歩幅で</span></p><p id="song-status" class="song-status" role="status">輕觸畫面，讓這首歌陪妳。</p></div>
+        <button id="song-play" class="song-play" type="button" aria-pressed="false" aria-label="播放生日歌曲〈あの日の星、これからの君〉"><img id="song-icon" class="icon" src="assets/icons/play.svg" alt="" aria-hidden="true" width="20" height="20"></button>
+        <div><p class="song-name">生日配樂 · <span lang="ja">あの日の星、これからの君</span></p><p id="song-status" class="song-status" role="status">輕觸畫面，讓這首歌陪妳。</p></div>
         <a class="song-lyrics-link" href="#song-lyrics">同步歌詞<img class="icon" src="assets/icons/arrow-down.svg" alt="" aria-hidden="true" width="16" height="16"></a>
       </div>
       <div class="hero-date"><span>DECEMBER <strong>10</strong></span><span>生日限定 · 為尼尼而映<br><span id="birthday-countdown">願每一年，都有新的星光。</span></span></div>
@@ -54,20 +54,20 @@
     <div class="lyrics-layout">
       <div class="lyrics-intro">
         <p class="eyebrow">EVERY LINE, A WISH FOR YOU</p>
-        <h2 id="lyrics-title" lang="ja">君の歩幅で</h2><p class="lyrics-title-zh">依照妳的步調，慢慢往前走。</p>
+        <h2 id="lyrics-title" lang="ja">あの日の星、これからの君</h2><p class="lyrics-title-zh">那天的星光，往後的妳。</p><p class="lyrics-credit"><span lang="en">KUO</span> · <span lang="ja">季節の栞</span></p>
         <div class="lyrics-now">
           <p id="lyrics-part" class="lyrics-part">準備好，一起聽這首祝福。</p>
-          <p id="lyrics-current-ja" class="lyrics-current-ja" lang="ja">君の歩幅で</p>
+          <p id="lyrics-current-ja" class="lyrics-current-ja" lang="ja">あの日の星、これからの君</p>
           <p id="lyrics-current-zh" class="lyrics-current-zh">正在準備日文與中文歌詞…</p>
         </div>
         <div class="lyrics-controls">
-          <button id="lyrics-play" class="lyrics-play" type="button" aria-pressed="false" aria-label="播放生日歌曲〈君の歩幅で〉"><img id="lyrics-play-icon" class="icon" src="assets/icons/play.svg" alt="" aria-hidden="true" width="20" height="20"></button>
+          <button id="lyrics-play" class="lyrics-play" type="button" aria-pressed="false" aria-label="播放生日歌曲〈あの日の星、これからの君〉"><img id="lyrics-play-icon" class="icon" src="assets/icons/play.svg" alt="" aria-hidden="true" width="20" height="20"></button>
           <div class="lyrics-timeline"><label class="visually-hidden" for="lyrics-seek">歌曲播放進度</label><input id="lyrics-seek" type="range" min="0" max="178.181" step="0.1" value="0" aria-valuetext="0:00，共 2:58"><div class="lyrics-clock"><span id="lyrics-elapsed">0:00</span><span id="lyrics-duration">2:58</span></div></div>
           <button id="lyrics-follow" class="lyrics-follow" type="button" aria-pressed="true">跟隨播放</button>
         </div>
         <p class="lyrics-help">點選一句，就能從那裡重聽。翻閱時可關閉跟隨播放，想回到目前這句，再按「繼續跟隨」。</p>
       </div>
-      <div class="lyrics-sheet"><div class="lyrics-sheet-heading"><span lang="ja">日本語</span><span>繁體中文對照</span></div><ol class="lyrics-list" id="lyrics-list" aria-label="可點選重聽的日文與中文歌詞"><li class="lyrics-loading">正在載入歌詞…</li></ol><p class="lyrics-source">依影片原有字幕時間軸同步・中文為生日祝福譯文</p></div>
+      <div class="lyrics-sheet"><div class="lyrics-sheet-heading"><span lang="ja">日本語</span><span>繁體中文對照</span></div><ol class="lyrics-list" id="lyrics-list" aria-label="可點選重聽的日文與中文歌詞"><li class="lyrics-loading">正在載入歌詞…</li></ol><p class="lyrics-source">依確認版歌詞時間碼同步・中文為生日祝福譯文</p></div>
     </div>
   </aside>
 

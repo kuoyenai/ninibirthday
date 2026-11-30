@@ -1,7 +1,7 @@
 {
-  "title": "君の歩幅で",
+  "title": "あの日の星、これからの君",
   "duration": 178.180998,
-  "timingSource": "Provided video embedded subtitle track; rolling captions normalized to current lines.",
+  "timingSource": "User-confirmed LRC timestamps.",
   "cues": [
     {
       "start": 0.0,
@@ -277,35 +277,38 @@
     },
     {
       "start": 156.0,
-      "end": 162.0,
+      "end": 161.0,
       "kind": "lyric",
       "part": "尾聲",
       "ja": "キャンドルを消して",
       "zh": "吹熄蠟燭。"
     },
     {
-      "start": 162.0,
-      "end": 168.0,
+      "start": 161.0,
+      "end": 166.0,
       "kind": "lyric",
       "part": "尾聲",
       "ja": "願いを胸に",
       "zh": "把願望，輕輕收進心裡。"
     },
     {
-      "start": 168.0,
-      "end": 174.0,
+      "start": 166.0,
+      "end": 171.0,
       "kind": "lyric",
       "part": "尾聲",
       "ja": "お誕生日おめでとう",
       "zh": "祝妳生日快樂。"
     },
     {
-      "start": 174.0,
+      "start": 171.0,
       "end": 178.180998,
       "kind": "lyric",
       "part": "尾聲",
       "ja": "明日も 君らしく",
       "zh": "明天，也要自在地做妳自己。"
     }
-  ]
+  ],
+  "artist": "KUO",
+  "album": "季節の栞",
+  "lrc": "assets/song-lyrics.lrc"
 }

@@ -9,6 +9,7 @@
 .lyrics-intro,.lyrics-sheet{min-width:0}
 .lyrics-intro h2{font-size:clamp(30px,3.2vw,46px);letter-spacing:.05em;margin:15px 0 3px}
 .lyrics-title-zh{font-size:13px;color:#c6d1d5}
+.lyrics-credit{font-size:11px;letter-spacing:.08em;color:#a7bbc7;margin-top:6px}
 .lyrics-now{margin:30px 0 20px;border-left:2px solid var(--gold);padding:4px 0 4px 20px;min-height:167px}
 .lyrics-part{font-size:10px;color:var(--gold);letter-spacing:.12em}
 .lyrics-current-ja{font-size:clamp(20px,2vw,27px);font-family:var(--serif);color:#f7e5c4;line-height:1.9;min-height:3.8em;margin-top:12px!important;overflow-wrap:anywhere}
