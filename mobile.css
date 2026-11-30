@@ -1,0 +1,83 @@
+/* Fixed SVG artwork; icons never depend on a phone's emoji or symbol font. */
+.icon{display:inline-block;width:20px;height:20px;object-fit:contain;vertical-align:middle;flex-shrink:0;max-width:none}
+.button .icon,.envelope-cta .icon,.back-top .icon{width:17px;height:17px}
+.primary .icon,.night .round-button .icon,.night .back-top .icon{filter:brightness(0) invert(.94)}
+.tiny-star{display:inline-flex;align-items:center;vertical-align:middle}
+.tiny-star .icon{width:20px;height:20px}
+.title-star{display:inline-flex;vertical-align:super}
+.title-star .icon{width:.7em;height:.7em;min-width:22px;min-height:22px}
+.round-button,.song-play,.dialog-close{display:inline-grid;place-items:center;min-width:44px;min-height:44px;padding:10px}
+.song-play{flex-basis:44px;width:44px;height:44px}
+.sound-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;white-space:nowrap}
+.sound-toggle .icon{width:17px;height:17px}
+.sound-toggle>span:first-child{margin:0}
+.envelope-cta,.back-top{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.secret-star{display:grid;place-items:center;width:90px;height:90px;padding:8px}
+.secret-star .icon{width:64px;height:64px}
+.star-particle{width:22px;height:22px;max-width:none}
+#relight{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px}
+button:disabled{cursor:default}
+
+/* Flexible columns and safe areas, including landscape phones and notches. */
+:root{--header-height:78px}
+html{scroll-padding-top:calc(var(--header-height) + 18px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{padding-bottom:env(safe-area-inset-bottom,0px)}
+main,.hero-copy,.hero-art,.dream-copy,.timeline,.letter-layout>*,.keepsake-layout>*{min-width:0}
+.section{scroll-margin-top:0}
+.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);min-height:calc(100svh - var(--header-height))}
+.youth-layout{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dream-layout{grid-template-columns:minmax(0,.9fr) minmax(0,1fr)}
+.letter-layout{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.keepsake-layout{grid-template-columns:repeat(2,minmax(0,1fr))}
+.topbar{padding-left:max(4vw,env(safe-area-inset-left,0px));padding-right:max(4vw,env(safe-area-inset-right,0px))}
+.topbar nav a{white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+.song-player>div{min-width:0}
+.song-name,.song-status,.credits{overflow-wrap:anywhere}
+.song-status{min-height:1.7em}
+dialog{max-width:calc(100vw - 24px);max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 28px);overflow:auto;overscroll-behavior:contain}
+img,video{max-width:100%}
+.icon,.star-particle{max-width:none}
+
+@media(max-width:900px) and (min-width:651px){
+  .topbar{gap:12px}.topbar nav{gap:18px}
+  .hero{gap:26px}h1{font-size:clamp(38px,5.4vw,52px)}
+}
+@media(max-width:650px){
+  :root{--header-height:108px}
+  .topbar{display:grid;height:auto;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'brand sound' 'nav nav';gap:0 12px;padding: max(5px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) 4px max(20px,env(safe-area-inset-left,0px))}
+  .topbar>.wordmark{grid-area:brand;font-size:12px;justify-self:start;display:inline-flex;align-items:center;min-height:44px}
+  .topbar>.sound-toggle{grid-area:sound;justify-self:end;font-size:11px;padding:8px 0;min-width:44px}
+  #sound-label{display:inline}
+  .topbar nav{grid-area:nav;display:flex;justify-content:space-between;gap:8px;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+  .topbar nav::-webkit-scrollbar{display:none}
+  .topbar nav a,.topbar nav a:first-child{display:inline-flex;align-items:center;justify-content:center;min-width:48px;min-height:44px;padding:6px 7px;font-size:12px;flex-shrink:0}
+  .section{padding-left:max(6vw,20px,env(safe-area-inset-left,0px));padding-right:max(6vw,20px,env(safe-area-inset-right,0px))}
+  .hero{display:flex;min-height:0;padding-top:28px;gap:0}
+  h1{font-size:clamp(40px,11vw,66px)}
+  h1>span{display:block}
+  .title-star .icon{width:22px;height:22px}
+  .hero .button{min-height:48px;max-width:100%;gap:22px}
+  .hero-art{transform:none}
+  .youth-layout,.dream-layout,.letter-layout,.keepsake-layout{grid-template-columns:minmax(0,1fr)}
+  .section-heading{align-items:flex-start;gap:16px}
+  .section-heading .eyebrow{max-width:50%;line-height:1.7}
+  .timeline article>div{min-width:0}
+  .memory-card{transform:rotate(-1deg)}
+  input,textarea,select{font-size:16px}
+  input,select,button,.text-button{min-height:44px}
+  textarea{line-height:1.7}
+  .wish-actions{gap:12px}
+  .wish-content h2{font-size:clamp(25px,7.2vw,32px)}
+  .letter-paper{padding:46px 25px 32px}
+  .letter-paper h2{font-size:clamp(22px,6vw,27px);letter-spacing:.03em}
+  .letter-paper>p:not(.eyebrow):not(.handwritten):not(.small){font-size:14px}
+  .dialog-close{position:sticky;top:0;margin:-34px -12px -12px auto;display:grid;background:var(--cream);z-index:2}
+  .hero-bottom{gap:12px;font-size:9px}
+  .hero-bottom span:last-child{text-align:right}
+}
+@media(orientation:landscape) and (max-height:500px){
+  .topbar{height:auto;min-height:58px;padding-top:env(safe-area-inset-top,0px);padding-bottom:0}
+  .hero{min-height:0;padding-top:30px}
+  dialog{max-height:calc(100dvh - 20px)}
+  .letter-paper{padding-top:40px;padding-bottom:35px}
+}

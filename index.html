@@ -2,14 +2,15 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#172f40">
   <meta name="robots" content="noindex,nofollow,noimageindex">
   <meta name="description" content="給尼尼的一場生日限定電影。十年青春，星光如初。12.10，生日快樂。">
   <title>十年青春・星光如初｜給尼尼的生日電影</title>
   <link rel="icon" href="assets/star.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=birthday-song-1">
-  <script src="app.js?v=birthday-song-1" defer></script>
+  <link rel="stylesheet" href="style.css?v=mobile-polish-1">
+  <link rel="stylesheet" href="mobile.css?v=mobile-polish-1">
+  <script src="app.js?v=mobile-polish-1" defer></script>
 </head>
 <body>
 <audio id="birthday-song" src="assets/birthday-song.m4a" autoplay loop preload="auto" aria-label="生日歌曲：君の歩幅で"></audio>
@@ -18,20 +19,20 @@
 <header class="topbar">
   <a class="wordmark" href="#prologue" aria-label="回到序幕">NINI <span>／</span> 12.10</a>
   <nav aria-label="主要導覽"><a href="#youth">青春</a><a href="#letter">生日信</a><a href="#wish">許願</a><a href="#keepsake">珍藏</a></nav>
-  <button class="sound-toggle" id="sound-toggle" aria-pressed="false" aria-label="播放生日歌曲〈君の歩幅で〉"><span aria-hidden="true">♫</span> <span id="sound-label">播放歌曲</span></button>
+  <button class="sound-toggle" id="sound-toggle" aria-pressed="false" aria-label="播放生日歌曲〈君の歩幅で〉"><img class="icon" src="assets/icons/music.svg" alt="" aria-hidden="true" width="20" height="20"> <span id="sound-label">播放歌曲</span></button>
 </header>
 <main id="main">
   <section class="hero section" id="prologue" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <p class="eyebrow"><span class="tiny-star">✦</span> A BIRTHDAY FILM FOR NINI</p>
+      <p class="eyebrow"><span class="tiny-star" aria-hidden="true"><img class="icon" src="assets/icons/star-filled.svg" alt="" aria-hidden="true" width="20" height="20"></span> A BIRTHDAY FILM FOR NINI</p>
       <p class="chapter-label">01 — 序幕</p>
-      <h1 id="hero-title">十年青春<span>星光如初<span class="title-star" aria-hidden="true">✧</span></span></h1>
+      <h1 id="hero-title">十年青春<span>星光如初<span class="title-star" aria-hidden="true"><img class="icon" src="assets/icons/star.svg" alt="" aria-hidden="true" width="20" height="20"></span></span></h1>
       <p class="hero-english">Ten years of youth.<br> A sky full of wishes for you.</p>
       <p class="hero-intro">把十年的喜歡，藏進一場溫柔的電影。<br>這一次，妳是故事裡的光。</p>
-      <a class="button primary" href="#youth">開啟妳的生日旅程 <span aria-hidden="true">↗</span></a>
+      <a class="button primary" href="#youth">開啟妳的生日旅程 <img class="icon" src="assets/icons/arrow-diagonal.svg" alt="" aria-hidden="true" width="20" height="20"></a>
       <div class="song-player" aria-label="生日歌曲播放器">
-        <button id="song-play" class="song-play" type="button" aria-pressed="false" aria-label="播放生日歌曲〈君の歩幅で〉"><span id="song-icon" aria-hidden="true">▶</span></button>
-        <div><p class="song-name">生日配樂 · <span lang="ja">君の歩幅で</span></p><p id="song-status" class="song-status" role="status">正在準備這首送給妳的歌…</p></div>
+        <button id="song-play" class="song-play" type="button" aria-pressed="false" aria-label="播放生日歌曲〈君の歩幅で〉"><img id="song-icon" class="icon" src="assets/icons/play.svg" alt="" aria-hidden="true" width="20" height="20"></button>
+        <div><p class="song-name">生日配樂 · <span lang="ja">君の歩幅で</span></p><p id="song-status" class="song-status" role="status">輕觸畫面，讓這首歌陪妳。</p></div>
       </div>
       <div class="hero-date"><span>DECEMBER <strong>10</strong></span><span>生日限定 · 為尼尼而映<br><span id="birthday-countdown">願每一年，都有新的星光。</span></span></div>
     </div>
@@ -41,7 +42,7 @@
       <figcaption><span>一幀青春，一生珍藏。</span><span>12.10 ／ NINI</span></figcaption>
       <p class="art-note">創作合影・虛構粉絲情節，非本人合影或祝福</p>
     </figure>
-    <div class="hero-bottom"><span>SCROLL TO BEGIN</span><span aria-hidden="true">↓</span><span>一封寫給妳的星光情書</span></div>
+    <div class="hero-bottom"><span>SCROLL TO BEGIN</span><img class="icon" src="assets/icons/arrow-down.svg" alt="" aria-hidden="true" width="20" height="20"><span>一封寫給妳的星光情書</span></div>
   </section>
 
   <section class="youth section paper" id="youth" aria-labelledby="youth-title">
@@ -61,14 +62,14 @@
     <div class="dream-layout"><div class="dream-frame"><img src="assets/memory.jpg" width="1254" height="1254" loading="lazy" alt="生日幻想電影的水彩合影，尼尼與薩摩耶在夕陽下。"><span class="frame-caption">AN IMAGINARY MOMENT / 12.10</span></div>
     <div class="dream-copy"><p class="fiction-label">虛構粉絲故事 · 非彭于晏本人祝福或背書</p><h2 id="dream-title">如果青春，<br>有一場溫柔的重逢。</h2>
       <div id="scene" aria-live="polite" aria-atomic="true"><p class="eyebrow" id="scene-kicker">SCENE 01 / 夕陽裡的來信</p><h3 id="scene-title">一封寫著 12.10 的信</h3><p id="scene-text">遠方傳來直升機的聲音。薩摩耶輕輕蹭過妳的手心，穿著黑色飛行救援服的彭于晏，在這場想像的電影裡迎著夕陽走來，手裡是一封只屬於今天的信。</p><blockquote id="scene-quote">「今天的任務，是把生日快樂，送到妳的心裡。」</blockquote></div>
-      <div class="scene-controls"><button class="round-button" id="scene-prev" aria-label="上一幕">←</button><span id="scene-counter">01 / 03</span><button class="round-button" id="scene-next" aria-label="下一幕">→</button></div>
+      <div class="scene-controls"><button class="round-button" id="scene-prev" aria-label="上一幕"><img class="icon" src="assets/icons/arrow-left.svg" alt="" aria-hidden="true" width="20" height="20"></button><span id="scene-counter">01 / 03</span><button class="round-button" id="scene-next" aria-label="下一幕"><img class="icon" src="assets/icons/arrow-right.svg" alt="" aria-hidden="true" width="20" height="20"></button></div>
     </div></div>
   </section>
 
   <section class="letter-section section paper" id="letter" aria-labelledby="letter-title">
     <div class="section-heading"><p class="chapter-label">04 — 十二月十日</p><span class="eyebrow">WORDS FROM THE HEART</span></div>
     <div class="letter-layout"><div><p class="handwritten">Dear Nini,</p><h2 id="letter-title">今天，<br>讓世界溫柔地偏愛妳。</h2><p class="lead">有些話，想慢慢說給妳聽。<br>有些祝福，值得親手拆開。</p><p class="small muted">這封信來自這份禮物的心意，非任何藝人本人所寫。</p></div>
-    <button class="envelope" id="open-letter" aria-haspopup="dialog" aria-controls="letter-dialog"><span class="envelope-lines" aria-hidden="true"></span><span class="envelope-to">TO NINI<br><small>十二月十日・親啟</small></span><span class="seal" aria-hidden="true">N</span><span class="envelope-cta">拆開生日信 ↗</span></button></div>
+    <button class="envelope" id="open-letter" aria-haspopup="dialog" aria-controls="letter-dialog"><span class="envelope-lines" aria-hidden="true"></span><span class="envelope-to">TO NINI<br><small>十二月十日・親啟</small></span><span class="seal" aria-hidden="true">N</span><span class="envelope-cta">拆開生日信 <img class="icon" src="assets/icons/arrow-diagonal.svg" alt="" aria-hidden="true" width="20" height="20"></span></button></div>
   </section>
 
   <section class="wish-section section night" id="wish" aria-labelledby="wish-title">
@@ -76,8 +77,8 @@
     <div class="section-heading"><p class="chapter-label">05 — 許個願望</p><span class="eyebrow">MAKE A LITTLE MAGIC</span></div>
     <div class="wish-content"><p class="eyebrow">THE WORLD CAN WAIT A MOMENT</p><h2 id="wish-title">閉上眼睛，<em>把願望交給星星。</em></h2><p>這一刻不用趕路，只要好好地為自己許個願。</p>
     <div class="cake" id="cake" role="img" aria-label="點著三根蠟燭的生日蛋糕"><div class="candles" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div><div class="cake-top"></div><div class="cake-body"><span>for Nini</span></div><div class="cake-plate"></div></div>
-    <form id="wish-form"><label for="wish-input">寫下一個只屬於妳的願望</label><textarea id="wish-input" maxlength="180" rows="2" placeholder="願未來的每一天，都更靠近喜歡的自己。"></textarea><p class="small privacy-note">願望只留在此頁，重新整理便清除；不傳送、不公開。</p><div class="wish-actions"><button type="submit" class="button gold" id="blow-button">許願，吹熄蠟燭 <span aria-hidden="true">✧</span></button><button type="button" class="text-button" id="mic-button">用麥克風吹蠟燭</button></div></form>
-    <p id="wish-status" class="wish-status" role="status">準備好了，就讓心裡的願望發光。</p><button id="relight" class="text-button" hidden>再點亮一次 ↺</button>
+    <form id="wish-form"><label for="wish-input">寫下一個只屬於妳的願望</label><textarea id="wish-input" maxlength="180" rows="2" placeholder="願未來的每一天，都更靠近喜歡的自己。"></textarea><p class="small privacy-note">願望只留在此頁，重新整理便清除；不傳送、不公開。</p><div class="wish-actions"><button type="submit" class="button gold" id="blow-button">許願，吹熄蠟燭 <img class="icon" src="assets/icons/star.svg" alt="" aria-hidden="true" width="20" height="20"></button><button type="button" class="text-button" id="mic-button">用麥克風吹蠟燭</button></div></form>
+    <p id="wish-status" class="wish-status" role="status">準備好了，就讓心裡的願望發光。</p><button id="relight" class="text-button" hidden>再點亮一次 <img class="icon" src="assets/icons/restart.svg" alt="" aria-hidden="true" width="20" height="20"></button>
     <p class="small mic-note">麥克風僅在妳點選並同意後使用，在裝置上偵測聲量；不錄音、不上傳，最多開啟 12 秒。也可以直接按鈕許願。</p></div>
     <div id="star-burst" aria-hidden="true"></div>
   </section>
@@ -85,13 +86,13 @@
   <section class="keepsake section paper" id="keepsake" aria-labelledby="keepsake-title">
     <div class="section-heading"><p class="chapter-label">06 — 珍藏時光</p><span class="eyebrow">A MOMENT TO TAKE WITH YOU</span></div>
     <div class="keepsake-layout"><figure class="memory-card" id="memory-card"><img src="assets/memory.jpg" width="1254" height="1254" loading="lazy" alt="紀念生日卡上的水彩幻想合影。"><figcaption><p class="eyebrow">DECEMBER 10 / FOR NINI</p><h3>十年青春・星光如初</h3><p>願妳眼裡有光，心裡有夢，身旁有愛。</p><small>虛構粉絲創作・非彭于晏本人祝福或背書</small></figcaption></figure>
-    <div><span class="handwritten">Keep this moment.</span><h2 id="keepsake-title">把今天的光，<br>收進明天的口袋。</h2><p class="lead">一張不會散場的電影票，<br>一份可以帶走的生日快樂。</p><label class="field-label" for="card-message">給紀念卡的一句話</label><input id="card-message" type="text" maxlength="32" value="願妳眼裡有光，心裡有夢，身旁有愛。"><p class="small muted">這句話只用於本機產生的紀念卡。</p><button class="button primary" id="download-card">珍藏生日卡 PNG <span aria-hidden="true">↓</span></button><p id="card-status" role="status" class="small"></p><p class="small muted">紀念卡含人物創作合影，分享前請尊重當事人的肖像意願。</p></div></div>
+    <div><span class="handwritten">Keep this moment.</span><h2 id="keepsake-title">把今天的光，<br>收進明天的口袋。</h2><p class="lead">一張不會散場的電影票，<br>一份可以帶走的生日快樂。</p><label class="field-label" for="card-message">給紀念卡的一句話</label><input id="card-message" type="text" maxlength="32" value="願妳眼裡有光，心裡有夢，身旁有愛。"><p class="small muted">這句話只用於本機產生的紀念卡。</p><button class="button primary" id="download-card">珍藏生日卡 PNG <img class="icon" src="assets/icons/download.svg" alt="" aria-hidden="true" width="20" height="20"></button><p id="card-status" role="status" class="small"></p><p class="small muted">紀念卡含人物創作合影，分享前請尊重當事人的肖像意願。</p></div></div>
   </section>
 
-  <section class="epilogue section night" id="epilogue" aria-labelledby="epilogue-title"><div class="stars" aria-hidden="true"></div><p class="chapter-label">07 — 片尾，還有一點星光</p><span class="eyebrow">THE BEST IS YET TO COME</span><h2 id="epilogue-title">故事會落幕，<br>妳的精彩，才正要開始。</h2><p>尼尼，12 月 10 日生日快樂。<br>願下一個十年，妳仍能自由、安心、閃閃發光。</p><button class="secret-star" id="secret-star" aria-expanded="false" aria-controls="secret-note" aria-label="點亮片尾星星，開啟隱藏祝福">✧</button><span class="secret-hint">點一下這顆星，還有一句悄悄話。</span><div id="secret-note" hidden><p class="handwritten">You are the wish.</p><p>不用成為別人的星星。<br>妳本來就有自己的光。</p><p>而那隻白色狗狗想補一句：<br>「今天的抱抱，和生日蛋糕一樣，都要多一點。」</p></div><a class="back-top" href="#prologue">再看一次，這場只為妳的電影 ↑</a></section>
+  <section class="epilogue section night" id="epilogue" aria-labelledby="epilogue-title"><div class="stars" aria-hidden="true"></div><p class="chapter-label">07 — 片尾，還有一點星光</p><span class="eyebrow">THE BEST IS YET TO COME</span><h2 id="epilogue-title">故事會落幕，<br>妳的精彩，才正要開始。</h2><p>尼尼，12 月 10 日生日快樂。<br>願下一個十年，妳仍能自由、安心、閃閃發光。</p><button class="secret-star" id="secret-star" aria-expanded="false" aria-controls="secret-note" aria-label="點亮片尾星星，開啟隱藏祝福"><img class="icon" src="assets/icons/star.svg" alt="" aria-hidden="true" width="20" height="20"></button><span class="secret-hint">點一下這顆星，還有一句悄悄話。</span><div id="secret-note" hidden><p class="handwritten">You are the wish.</p><p>不用成為別人的星星。<br>妳本來就有自己的光。</p><p>而那隻白色狗狗想補一句：<br>「今天的抱抱，和生日蛋糕一樣，都要多一點。」</p></div><a class="back-top" href="#prologue">再看一次，這場只為妳的電影 <img class="icon" src="assets/icons/arrow-up.svg" alt="" aria-hidden="true" width="20" height="20"></a></section>
 </main>
 <footer><a class="wordmark" href="#prologue">NINI ／ 12.10</a><p>Made with a little stardust & a lot of heart.</p><details><summary>關於這份禮物與創作註記</summary><div class="credits"><p>本網站是私人心意的生日創作。夢中相遇、角色台詞及合影均屬虛構粉絲創作，非彭于晏本人提供的祝福、真實合影或商業背書；青春段落亦為文學想像。</p><p>創作氛圍依提供的星盤：太陽、水星、金星、冥王星在射手座第十二宮；月亮在天秤座第十宮；木星在巨蟹座第七宮；火星在雙魚座第二宮。這些只用於星空、優雅構圖、溫暖陪伴與柔和水彩的創作靈感，不是對個性或喜好的事實判定。</p><p>網站沒有分析追蹤、廣告或留言伺服器。願望及卡片文字不會傳送給網站；麥克風聲音只在本機即時分析。分享公開網址或紀念卡前，請確認照片中當事人同意。</p></div></details></footer>
-<dialog id="letter-dialog" aria-labelledby="dialog-title"><div class="letter-paper"><button class="dialog-close" id="close-letter" aria-label="關閉生日信">×</button><p class="eyebrow">DECEMBER 10 · A LETTER FOR YOU</p><p class="handwritten">Dear Nini,</p><h2 id="dialog-title">尼尼，生日快樂。</h2><p>十年，像一卷慢慢放映的電影。那些曾經讓妳心動的畫面，那些放在心裡的小小喜歡，都成了青春裡柔軟的光。</p><p>而今天，最想好好祝福的，是正在讀這封信的妳。</p><p>願妳的自由，不必向誰解釋；願妳的溫柔，也能留一份給自己。想出發的時候，有勇氣；想停下的時候，有可以安心靠近的陪伴。</p><p>願妳擁有好好吃飯、好好睡覺的平凡日常，也擁有偶爾不顧一切、去追一場夢的浪漫。</p><p>不必急著成為誰眼中的完美模樣。每一個階段的妳，都值得被珍惜。過去十年的喜歡，可以收藏；未來每一年的幸福，也請為自己留一個位置。</p><p class="letter-ending">願妳眼裡有星光，心裡有遠方。<br>願妳被愛，也一直喜歡自己。</p><p>12 月 10 日，生日快樂。<br>下一幕，願妳比想像中更快樂。</p><p class="signature">來自，把這份心意送給妳的人</p><p class="small muted">本信為生日禮物創作，非彭于晏或其他藝人本人祝福。</p></div></dialog>
+<dialog id="letter-dialog" aria-labelledby="dialog-title"><div class="letter-paper"><button class="dialog-close" id="close-letter" aria-label="關閉生日信"><img class="icon" src="assets/icons/close.svg" alt="" aria-hidden="true" width="20" height="20"></button><p class="eyebrow">DECEMBER 10 · A LETTER FOR YOU</p><p class="handwritten">Dear Nini,</p><h2 id="dialog-title">尼尼，生日快樂。</h2><p>十年，像一卷慢慢放映的電影。那些曾經讓妳心動的畫面，那些放在心裡的小小喜歡，都成了青春裡柔軟的光。</p><p>而今天，最想好好祝福的，是正在讀這封信的妳。</p><p>願妳的自由，不必向誰解釋；願妳的溫柔，也能留一份給自己。想出發的時候，有勇氣；想停下的時候，有可以安心靠近的陪伴。</p><p>願妳擁有好好吃飯、好好睡覺的平凡日常，也擁有偶爾不顧一切、去追一場夢的浪漫。</p><p>不必急著成為誰眼中的完美模樣。每一個階段的妳，都值得被珍惜。過去十年的喜歡，可以收藏；未來每一年的幸福，也請為自己留一個位置。</p><p class="letter-ending">願妳眼裡有星光，心裡有遠方。<br>願妳被愛，也一直喜歡自己。</p><p>12 月 10 日，生日快樂。<br>下一幕，願妳比想像中更快樂。</p><p class="signature">來自，把這份心意送給妳的人</p><p class="small muted">本信為生日禮物創作，非彭于晏或其他藝人本人祝福。</p></div></dialog>
 <noscript><p class="noscript">開啟 JavaScript 可使用生日信、吹蠟燭與下載紀念卡互動。生日故事與祝福仍可直接閱讀。</p></noscript>
 </body>
 </html>

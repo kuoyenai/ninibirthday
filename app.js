@@ -1,6 +1,15 @@
 'use strict';
 const $ = (id) => document.getElementById(id);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+function makeIcon(name, className = 'icon') {
+  const image = document.createElement('img');
+  image.src = `assets/icons/${name}.svg`;
+  image.alt = '';
+  image.setAttribute('aria-hidden','true');
+  image.className = className;
+  image.width = 20;image.height = 20;
+  return image;
+}
 
 // The supplied chart informs the art direction, not claims about the recipient.
 const artDirection = Object.freeze({sun:'射手12宮',mercury:'射手12宮',venus:'射手12宮',pluto:'射手12宮',moon:'天秤10宮',jupiter:'巨蟹7宮',mars:'雙魚2宮'});
@@ -12,6 +21,11 @@ function updateProgress() {
 addEventListener('scroll', updateProgress, { passive: true });
 addEventListener('resize', updateProgress);
 updateProgress();
+if('ResizeObserver' in window) {
+  new ResizeObserver(([entry])=>{
+    document.documentElement.style.setProperty('--header-height',`${entry.target.getBoundingClientRect().height}px`);
+  }).observe(document.querySelector('.topbar'));
+}
 
 // Use the recipient's Taiwan calendar date; never infer her birth year or age.
 const taipeiDate = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
@@ -84,12 +98,12 @@ function blowCandles() {
   $('cake').setAttribute('aria-label','蠟燭已吹熄的生日蛋糕');
   $('blow-button').disabled = true;
   $('mic-button').hidden = true;
-  $('blow-button').textContent = '願望已交給星星 ✧';
+  $('blow-button').replaceChildren(document.createTextNode('願望已交給星星'),makeIcon('star'));
   $('wish-status').textContent = '尼尼，生日快樂。願妳的心願，在自己的節奏裡慢慢成真。';
   $('relight').hidden = false;
   if(!reducedMotion.matches) {
     for(let i=0; i<22; i++) {
-      const star=document.createElement('span'); star.className='star-particle';star.textContent=i%2?'✦':'✧';
+      const star=makeIcon(i%2?'star-filled':'star','star-particle');
       star.style.setProperty('--x',`${(Math.random()-.5)*Math.min(innerWidth,800)}px`);
       star.style.setProperty('--y',`${-100-Math.random()*320}px`);
       $('star-burst').append(star);setTimeout(()=>star.remove(),1800);
@@ -100,7 +114,8 @@ $('wish-form').addEventListener('submit', event => { event.preventDefault(); blo
 $('relight').addEventListener('click', () => {
   stopMic(); blown=false; $('cake').classList.remove('blown');
   $('cake').setAttribute('aria-label','點著三根蠟燭的生日蛋糕');
-  $('blow-button').disabled=false; $('blow-button').textContent='許願，吹熄蠟燭 ✧';
+  $('blow-button').disabled=false;
+  $('blow-button').replaceChildren(document.createTextNode('許願，吹熄蠟燭'),makeIcon('star'));
   $('mic-button').hidden=false; $('relight').hidden=true;
   $('wish-status').textContent='星光重新亮起，再許一個小小的心願吧。';
   $('blow-button').focus({preventScroll:true});
@@ -149,50 +164,48 @@ $('mic-button').addEventListener('click', async () => {
 const birthdaySong = $('birthday-song');
 birthdaySong.volume = 0.55;
 let musicWanted = true, musicGeneration = 0, musicLoading = false;
-let autoplayBlocked = false, resumeWhenVisible = false;
+let resumeWhenVisible = false;
 function setSoundUI(on) {
   for(const id of ['sound-toggle','song-play']) {
     $(id).setAttribute('aria-pressed',String(on));
     $(id).setAttribute('aria-label',`${on?'暫停':'播放'}生日歌曲〈君の歩幅で〉`);
   }
   $('sound-label').textContent = on ? '音樂開啟' : '播放歌曲';
-  $('song-icon').textContent = on ? 'Ⅱ' : '▶';
+  $('song-icon').src = `assets/icons/${on?'pause':'play'}.svg`;
 }
 function pauseMusic(rememberChoice = true) {
   if(rememberChoice) {musicWanted = false;resumeWhenVisible = false;}
   musicGeneration++;musicLoading = false;birthdaySong.pause();setSoundUI(false);
   $('song-status').textContent = '已暫停，想聽的時候再按播放。';
 }
-async function playMusic() {
-  if(musicSuspendedForMic || musicLoading || document.hidden) return;
+async function playMusic({fromGesture = false} = {}) {
+  if(musicSuspendedForMic || (musicLoading && !fromGesture) || document.hidden) return;
   musicWanted = true;musicLoading = true;
   const generation=++musicGeneration;
   $('song-status').textContent = '正在載入〈君の歩幅で〉…';
   try {
     await birthdaySong.play();
     if(generation!==musicGeneration) return;
-    musicLoading = false;autoplayBlocked = false;setSoundUI(true);
+    musicLoading = false;setSoundUI(true);
     $('song-status').textContent = '正在播放 · 這首歌，陪妳走過生日旅程。';
   } catch(error) {
     if(generation!==musicGeneration) return;
     musicLoading = false;setSoundUI(false);
     if(error.name === 'NotAllowedError') {
-      autoplayBlocked = true;
-      $('song-status').textContent = '點一下播放，或開啟生日旅程，讓音樂陪妳。';
+      $('song-status').textContent = '輕觸畫面任何處，讓這首歌陪妳。';
     } else {
-      autoplayBlocked = false;
       $('song-status').textContent = '歌曲暫時無法播放，請再按一次播放。';
     }
   }
 }
 function toggleMusic() {
-  if(!birthdaySong.paused || musicLoading) pauseMusic(); else playMusic();
+  if(!birthdaySong.paused) pauseMusic(); else playMusic({fromGesture:true});
 }
 $('sound-toggle').addEventListener('click',toggleMusic);
 $('song-play').addEventListener('click',toggleMusic);
 birthdaySong.addEventListener('playing',()=>{
   if(!musicWanted || musicSuspendedForMic || document.hidden) {birthdaySong.pause();return;}
-  musicLoading = false;autoplayBlocked = false;setSoundUI(true);
+  musicLoading = false;setSoundUI(true);
   $('song-status').textContent = '正在播放 · 這首歌，陪妳走過生日旅程。';
 });
 birthdaySong.addEventListener('pause',()=>setSoundUI(false));
@@ -200,11 +213,35 @@ birthdaySong.addEventListener('error',()=>{
   musicLoading = false;setSoundUI(false);
   $('song-status').textContent = '歌曲暫時無法載入，請稍後再試。';
 });
-document.addEventListener('click',event=>{
-  if(!musicWanted || !autoplayBlocked || !birthdaySong.paused || musicSuspendedForMic) return;
-  if(event.target.closest('#sound-toggle,#song-play,#mic-button')) return;
-  playMusic();
-},{passive:true});
+// A real tap anywhere may start the song, even if an initial autoplay promise
+// has not settled yet. Keep controls independent and respect an explicit pause.
+let lastGestureAt = -Infinity;
+function unlockMusicFromGesture(event) {
+  if(!event.isTrusted || !musicWanted || !birthdaySong.paused || musicSuspendedForMic || document.hidden) return;
+  if(event.target.closest?.('#sound-toggle,#song-play,#mic-button')) return;
+  if(event.type==='keydown' && (event.repeat || event.target.closest?.('input,textarea,select,[contenteditable="true"]'))) return;
+  const now=performance.now();
+  if(musicLoading && now-lastGestureAt<350) return;
+  lastGestureAt=now;
+  playMusic({fromGesture:true});
+}
+if('PointerEvent' in window) {
+  let start=null;
+  document.addEventListener('pointerdown',event=>{
+    start=event.isPrimary && event.button===0?{id:event.pointerId,x:event.clientX,y:event.clientY}:null;
+  },{passive:true,capture:true});
+  document.addEventListener('pointerup',event=>{
+    const tap=start;start=null;
+    if(tap && tap.id===event.pointerId && Math.hypot(event.clientX-tap.x,event.clientY-tap.y)<12) unlockMusicFromGesture(event);
+  },{passive:true,capture:true});
+  document.addEventListener('pointercancel',()=>{start=null;},{passive:true});
+} else {
+  document.addEventListener('touchend',unlockMusicFromGesture,{passive:true,capture:true});
+}
+document.addEventListener('click',unlockMusicFromGesture,{passive:true,capture:true});
+document.addEventListener('keydown',event=>{
+  if(!event.ctrlKey && !event.metaKey && !event.altKey && (event.key==='Enter'||event.key===' ')) unlockMusicFromGesture(event);
+},{capture:true});
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden) {
     resumeWhenVisible = musicWanted && (!birthdaySong.paused || resumeMusicAfterMic || musicLoading);
