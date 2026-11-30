@@ -166,12 +166,13 @@ birthdaySong.volume = 0.55;
 let musicWanted = true, musicGeneration = 0, musicLoading = false;
 let resumeWhenVisible = false;
 function setSoundUI(on) {
-  for(const id of ['sound-toggle','song-play']) {
+  for(const id of ['sound-toggle','song-play','lyrics-play']) {
     $(id).setAttribute('aria-pressed',String(on));
     $(id).setAttribute('aria-label',`${on?'暫停':'播放'}生日歌曲〈君の歩幅で〉`);
   }
   $('sound-label').textContent = on ? '音樂開啟' : '播放歌曲';
   $('song-icon').src = `assets/icons/${on?'pause':'play'}.svg`;
+  $('lyrics-play-icon').src = `assets/icons/${on?'pause':'play'}.svg`;
 }
 function pauseMusic(rememberChoice = true) {
   if(rememberChoice) {musicWanted = false;resumeWhenVisible = false;}
@@ -203,6 +204,7 @@ function toggleMusic() {
 }
 $('sound-toggle').addEventListener('click',toggleMusic);
 $('song-play').addEventListener('click',toggleMusic);
+$('lyrics-play').addEventListener('click',toggleMusic);
 birthdaySong.addEventListener('playing',()=>{
   if(!musicWanted || musicSuspendedForMic || document.hidden) {birthdaySong.pause();return;}
   musicLoading = false;setSoundUI(true);
@@ -218,7 +220,7 @@ birthdaySong.addEventListener('error',()=>{
 let lastGestureAt = -Infinity;
 function unlockMusicFromGesture(event) {
   if(!event.isTrusted || !musicWanted || !birthdaySong.paused || musicSuspendedForMic || document.hidden) return;
-  if(event.target.closest?.('#sound-toggle,#song-play,#mic-button')) return;
+  if(event.target.closest?.('#sound-toggle,#song-play,#mic-button,#lyrics-play,#lyrics-seek,[data-lyric-start]')) return;
   if(event.type==='keydown' && (event.repeat || event.target.closest?.('input,textarea,select,[contenteditable="true"]'))) return;
   const now=performance.now();
   if(musicLoading && now-lastGestureAt<350) return;
