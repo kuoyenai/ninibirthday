@@ -1,0 +1,119 @@
+.birthday-mv .section-heading, .film-cards .section-heading {
+  margin-bottom: 26px;
+}
+
+.birthday-mv-meta, .birthday-mv-footer {
+  color: #e7dac7;
+}
+
+.birthday-mv video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-top: 20px;
+  background: #0c202a;
+  object-fit: contain;
+}
+
+.birthday-mv-footer, .film-card-tools, .film-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.birthday-mv-footer {
+  margin-top: 8px;
+}
+
+.film-card-tools {
+  justify-content: flex-start;
+  margin-bottom: 22px;
+  font-size: 13px;
+}
+
+.film-card-tools select {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  background-color: #fffbf2;
+  color: var(--ink);
+  font: inherit;
+}
+
+#film-card-count {
+  margin-left: auto;
+  color: var(--muted);
+}
+
+.film-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 2vw, 24px);
+}
+
+.film-card {
+  min-width: 0;
+  padding: clamp(5px, 1vw, 11px);
+  border: 1px solid var(--line);
+  background: #fffdf8;
+  color: var(--ink);
+  text-align: left;
+  box-shadow: 0 4px 14px #213c4b0a;
+  transition: transform .2s;
+}
+
+.film-card:hover { transform: translateY(-3px); }
+.film-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+
+.film-card-caption {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 3px 2px;
+  font: clamp(12px, 1.7vw, 16px)/1.6 var(--serif);
+}
+
+.film-card-caption small { color: #795833; }
+
+#film-card-dialog {
+  width: min(740px, 93vw);
+  padding: clamp(14px, 4vw, 32px);
+}
+
+.film-card-heading { padding-right: 48px; margin-bottom: 12px; }
+#film-card-time { color: var(--muted); }
+#film-card-front img { width: 100%; max-height: 52dvh; object-fit: contain; }
+
+.film-card-back {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: clamp(185px, 37vh, 305px);
+  padding: clamp(19px, 5vw, 45px);
+  gap: 12px;
+  border: 1px solid #c7b18d;
+  outline: 1px solid #ddcbb1;
+  outline-offset: -7px;
+  background: linear-gradient(150deg, #fff9ee, #ecdfc6);
+  text-align: center;
+}
+
+.film-card-back small { font-size: 11px; color: #64513f; }
+#film-card-blessing { margin: 0; font: clamp(19px, 3.7vw, 29px)/1.75 var(--serif); }
+.film-card-actions { flex-wrap: nowrap; }
+.film-card-actions button { min-height: 44px; }
+#film-card-play { margin-top: 10px; }
+
+@media (max-width: 650px) {
+  .film-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .film-card-actions { gap: 5px; }
+  .film-card-actions button { font-size: 12px; }
+}
+
+@media (max-width: 370px) {
+  .topbar nav { gap: 3px; }
+  .topbar nav a, .topbar nav a:first-child { min-width: 44px; padding-inline: 4px; }
+}

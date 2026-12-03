@@ -11,8 +11,11 @@
   <link rel="stylesheet" href="style.css?v=mobile-polish-1">
   <link rel="stylesheet" href="mobile.css?v=mobile-polish-1">
   <link rel="stylesheet" href="lyrics.css?v=lyrics-2">
-  <script src="app.js?v=lyrics-2" defer></script>
+  <link rel="stylesheet" href="film-cards.css?v=capcut-v2">
+  <script src="app.js?v=capcut-v2" defer></script>
   <script src="lyrics.js?v=lyrics-2" defer></script>
+  <script src="assets/film-scenes.js?v=capcut-v2" defer></script>
+  <script src="film-cards.js?v=capcut-v2" defer></script>
 </head>
 <body>
 <audio id="birthday-song" src="assets/birthday-song.m4a" autoplay loop preload="auto" aria-label="生日歌曲：あの日の星、これからの君"></audio>
@@ -20,7 +23,7 @@
 <div id="reading-progress" aria-hidden="true"></div>
 <header class="topbar">
   <a class="wordmark" href="#prologue" aria-label="回到序幕">NINI <span>／</span> 12.10</a>
-  <nav aria-label="主要導覽"><a href="#youth">青春</a><a href="#letter">生日信</a><a href="#wish">許願</a><a href="#keepsake">珍藏</a></nav>
+  <nav aria-label="主要導覽"><a href="#birthday-mv">電影</a><a href="#film-cards">分鏡卡片</a><a href="#youth">青春</a><a href="#letter">生日信</a><a href="#wish">許願</a><a href="#keepsake">珍藏</a></nav>
   <button class="sound-toggle" id="sound-toggle" aria-pressed="false" aria-label="播放生日歌曲〈あの日の星、これからの君〉"><img class="icon" src="assets/icons/music.svg" alt="" aria-hidden="true" width="20" height="20"> <span id="sound-label">播放歌曲</span></button>
 </header>
 <main id="main">
@@ -31,7 +34,7 @@
       <h1 id="hero-title">十年青春<span>星光如初<span class="title-star" aria-hidden="true"><img class="icon" src="assets/icons/star.svg" alt="" aria-hidden="true" width="20" height="20"></span></span></h1>
       <p class="hero-english">Ten years of youth.<br> A sky full of wishes for you.</p>
       <p class="hero-intro">把十年的喜歡，藏進一場溫柔的電影。<br>這一次，妳是故事裡的光。</p>
-      <a class="button primary" href="#youth">開啟妳的生日旅程 <img class="icon" src="assets/icons/arrow-diagonal.svg" alt="" aria-hidden="true" width="20" height="20"></a>
+      <a class="button primary" href="#birthday-mv">看妳的生日電影 <img class="icon" src="assets/icons/arrow-diagonal.svg" alt="" aria-hidden="true" width="20" height="20"></a>
       <div class="song-player" aria-label="生日歌曲播放器">
         <button id="song-play" class="song-play" type="button" aria-pressed="false" aria-label="播放生日歌曲〈あの日の星、これからの君〉"><img id="song-icon" class="icon" src="assets/icons/play.svg" alt="" aria-hidden="true" width="20" height="20"></button>
         <div><p class="song-name">生日配樂 · <span lang="ja">あの日の星、これからの君</span></p><p id="song-status" class="song-status" role="status">輕觸畫面，讓這首歌陪妳。</p></div>
@@ -46,6 +49,20 @@
       <p class="art-note">創作合影・虛構粉絲情節，非本人合影或祝福</p>
     </figure>
     <div class="hero-bottom"><span>SCROLL TO BEGIN</span><img class="icon" src="assets/icons/arrow-down.svg" alt="" aria-hidden="true" width="20" height="20"><span>一封寫給妳的星光情書</span></div>
+  </section>
+
+  <section class="section night birthday-mv" id="birthday-mv" aria-labelledby="birthday-mv-title">
+    <div class="section-heading"><p class="chapter-label">生日電影</p><a class="text-button" href="#film-cards">翻看分鏡卡片</a></div>
+    <h2 id="birthday-mv-title" lang="ja">あの日の星、これからの君</h2>
+    <p class="birthday-mv-meta">45 幕 · 2 分 58 秒 · 日文與繁體中文字幕</p>
+    <video id="birthday-mv-video" controls playsinline preload="none" poster="assets/film-cards/03.webp" aria-label="播放生日電影，含日文與繁體中文字幕">
+      <source src="assets/birthday-mv-capcut-v2.mp4" type="video/mp4">
+    </video>
+    <div class="birthday-mv-footer">
+      <p class="small">合成影像與虛構生日故事</p>
+      <a class="text-button" href="assets/birthday-mv-capcut-v2.mp4" download>下載影片</a>
+    </div>
+    <p id="birthday-mv-status" class="small" role="status"></p>
   </section>
 
   <aside class="lyrics-section section night" id="song-lyrics" aria-labelledby="lyrics-title">
@@ -70,6 +87,26 @@
       <div class="lyrics-sheet"><div class="lyrics-sheet-heading"><span lang="ja">日本語</span><span>繁體中文對照</span></div><ol class="lyrics-list" id="lyrics-list" aria-label="可點選重聽的日文與中文歌詞"><li class="lyrics-loading">正在載入歌詞…</li></ol><p class="lyrics-source">依確認版歌詞時間碼同步・中文為生日祝福譯文</p></div>
     </div>
   </aside>
+
+  <section class="section paper film-cards" id="film-cards" aria-labelledby="film-cards-title">
+    <div class="section-heading"><p class="chapter-label">45 幕生日電影</p><span class="eyebrow">THE STORY CARDS</span></div>
+    <h2 id="film-cards-title">45 幕分鏡卡片</h2>
+    <p class="lead">點開一張分鏡，翻看這一幕寫給妳的祝福。</p>
+    <div class="film-card-tools">
+      <label for="film-card-chapter">按章節翻閱</label>
+      <select id="film-card-chapter">
+        <option value="all">全部 45 幕</option>
+        <option value="1">一・被時光收藏的午後</option>
+        <option value="2">二・將今晚的星送給妳</option>
+        <option value="3">三・十二月十日的小幸福</option>
+        <option value="4">四・沒有實現的願望</option>
+        <option value="5">五・十年累積的星光</option>
+        <option value="6">六・明天也要做妳自己</option>
+      </select>
+      <span id="film-card-count" role="status"></span>
+    </div>
+    <div id="film-card-grid" class="film-card-grid"></div>
+  </section>
 
   <section class="youth section paper" id="youth" aria-labelledby="youth-title">
     <div class="section-heading"><p class="chapter-label">02 — 十年青春</p><span class="eyebrow">THE YEARS WE KEEP</span></div>
@@ -119,6 +156,27 @@
 </main>
 <footer><a class="wordmark" href="#prologue">NINI ／ 12.10</a><p>Made with a little stardust & a lot of heart.</p><details><summary>關於這份禮物與創作註記</summary><div class="credits"><p>本網站是私人心意的生日創作。夢中相遇、角色台詞及合影均屬虛構粉絲創作，非彭于晏本人提供的祝福、真實合影或商業背書；青春段落亦為文學想像。</p><p>創作氛圍依提供的星盤：太陽、水星、金星、冥王星在射手座第十二宮；月亮在天秤座第十宮；木星在巨蟹座第七宮；火星在雙魚座第二宮。這些只用於星空、優雅構圖、溫暖陪伴與柔和水彩的創作靈感，不是對個性或喜好的事實判定。</p><p>網站沒有分析追蹤、廣告或留言伺服器。願望及卡片文字不會傳送給網站；麥克風聲音只在本機即時分析。分享公開網址或紀念卡前，請確認照片中當事人同意。</p></div></details></footer>
 <dialog id="letter-dialog" aria-labelledby="dialog-title"><div class="letter-paper"><button class="dialog-close" id="close-letter" aria-label="關閉生日信"><img class="icon" src="assets/icons/close.svg" alt="" aria-hidden="true" width="20" height="20"></button><p class="eyebrow">DECEMBER 10 · A LETTER FOR YOU</p><p class="handwritten">Dear Nini,</p><h2 id="dialog-title">尼尼，生日快樂。</h2><p>十年，像一卷慢慢放映的電影。那些曾經讓妳心動的畫面，那些放在心裡的小小喜歡，都成了青春裡柔軟的光。</p><p>而今天，最想好好祝福的，是正在讀這封信的妳。</p><p>願妳的自由，不必向誰解釋；願妳的溫柔，也能留一份給自己。想出發的時候，有勇氣；想停下的時候，有可以安心靠近的陪伴。</p><p>願妳擁有好好吃飯、好好睡覺的平凡日常，也擁有偶爾不顧一切、去追一場夢的浪漫。</p><p>不必急著成為誰眼中的完美模樣。每一個階段的妳，都值得被珍惜。過去十年的喜歡，可以收藏；未來每一年的幸福，也請為自己留一個位置。</p><p class="letter-ending">願妳眼裡有星光，心裡有遠方。<br>願妳被愛，也一直喜歡自己。</p><p>12 月 10 日，生日快樂。<br>下一幕，願妳比想像中更快樂。</p><p class="signature">來自，把這份心意送給妳的人</p><p class="small muted">本信為生日禮物創作，非彭于晏或其他藝人本人祝福。</p></div></dialog>
-<noscript><p class="noscript">開啟 JavaScript 可使用生日信、吹蠟燭與下載紀念卡互動。生日故事與祝福仍可直接閱讀。</p></noscript>
+<dialog id="film-card-dialog" aria-labelledby="film-card-title">
+  <button class="dialog-close" id="film-card-close" aria-label="關閉分鏡卡片" autofocus><img class="icon" src="assets/icons/close.svg" alt="" aria-hidden="true" width="20" height="20"></button>
+  <header class="film-card-heading">
+    <p class="small" id="film-card-time"></p>
+    <h3 id="film-card-title"></h3>
+  </header>
+  <div id="film-card-back" class="film-card-back">
+    <span class="eyebrow">給 NINI 的生日祝福</span>
+    <p id="film-card-blessing" aria-live="polite"></p>
+    <small>為生日禮物撰寫的創作祝福</small>
+  </div>
+  <figure id="film-card-front" hidden>
+    <img id="film-card-image" alt="" width="1280" height="720">
+  </figure>
+  <div class="film-card-actions">
+    <button class="text-button" id="film-card-prev">← 上一幕</button>
+    <button class="text-button" id="film-card-flip" aria-controls="film-card-front film-card-back">翻回分鏡</button>
+    <button class="text-button" id="film-card-next">下一幕 →</button>
+  </div>
+  <button class="button primary" id="film-card-play">播放這一幕 <img class="icon" src="assets/icons/play.svg" alt="" aria-hidden="true" width="16" height="16"></button>
+</dialog>
+<noscript><p class="noscript">開啟 JavaScript 可翻閱分鏡卡片、拆生日信、吹蠟燭及下載紀念卡。</p></noscript>
 </body>
 </html>

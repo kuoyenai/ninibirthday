@@ -162,6 +162,7 @@ $('mic-button').addEventListener('click', async () => {
 // The supplied recording replaces the synthesized score. Respect browser autoplay
 // policy and the visitor's explicit pause; never restart just because they click.
 const birthdaySong = $('birthday-song');
+const birthdayMovie = $('birthday-mv-video');
 birthdaySong.volume = 0.55;
 let musicWanted = true, musicGeneration = 0, musicLoading = false;
 let resumeWhenVisible = false;
@@ -181,6 +182,10 @@ function pauseMusic(rememberChoice = true) {
 }
 async function playMusic({fromGesture = false} = {}) {
   if(musicSuspendedForMic || (musicLoading && !fromGesture) || document.hidden) return;
+  if(!birthdayMovie.paused) {
+    if(!fromGesture) return;
+    birthdayMovie.pause();
+  }
   musicWanted = true;musicLoading = true;
   const generation=++musicGeneration;
   $('song-status').textContent = '正在載入〈あの日の星、これからの君〉…';
@@ -202,6 +207,7 @@ async function playMusic({fromGesture = false} = {}) {
 function toggleMusic() {
   if(!birthdaySong.paused) pauseMusic(); else playMusic({fromGesture:true});
 }
+birthdayMovie.addEventListener('play',()=>pauseMusic());
 $('sound-toggle').addEventListener('click',toggleMusic);
 $('song-play').addEventListener('click',toggleMusic);
 $('lyrics-play').addEventListener('click',toggleMusic);
@@ -220,7 +226,7 @@ birthdaySong.addEventListener('error',()=>{
 let lastGestureAt = -Infinity;
 function unlockMusicFromGesture(event) {
   if(!event.isTrusted || !musicWanted || !birthdaySong.paused || musicSuspendedForMic || document.hidden) return;
-  if(event.target.closest?.('#sound-toggle,#song-play,#mic-button,#lyrics-play,#lyrics-seek,[data-lyric-start]')) return;
+  if(event.target.closest?.('#sound-toggle,#song-play,#mic-button,#lyrics-play,#lyrics-seek,#birthday-mv-video,#film-card-play,[data-lyric-start]')) return;
   if(event.type==='keydown' && (event.repeat || event.target.closest?.('input,textarea,select,[contenteditable="true"]'))) return;
   const now=performance.now();
   if(musicLoading && now-lastGestureAt<350) return;
