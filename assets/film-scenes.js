@@ -268,7 +268,7 @@ window.NINI_FILM_SCENES = [
     "chapter": 5,
     "start": 129,
     "title": "旅途的微光",
-    "image": "assets/film-cards-male-v3/34.webp",
+    "image": "assets/film-cards-male-v3/34-r2.webp",
     "blessing": "願妳記得那些旅途中的微光，尤其是一路走來，妳也替自己點亮過的。"
   },
   {
