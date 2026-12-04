@@ -108,7 +108,7 @@ window.NINI_FILM_SCENES = [
     "chapter": 2,
     "start": 45,
     "title": "燈火映著臉頰",
-    "image": "assets/film-cards/14.webp",
+    "image": "assets/film-cards-canonical/14.webp",
     "blessing": "願夜裡總有一盞暖燈，讓妳自在地坐下來，把今天的故事慢慢說完。"
   },
   {
@@ -268,7 +268,7 @@ window.NINI_FILM_SCENES = [
     "chapter": 5,
     "start": 129,
     "title": "旅途的微光",
-    "image": "assets/film-cards-male-v3/34-r3.webp",
+    "image": "assets/film-cards-canonical/34.webp",
     "blessing": "願妳記得那些旅途中的微光，尤其是一路走來，妳也替自己點亮過的。"
   },
   {
@@ -284,7 +284,7 @@ window.NINI_FILM_SCENES = [
     "chapter": 5,
     "start": 133.5,
     "title": "眼裡仍有星星",
-    "image": "assets/film-cards/36.webp",
+    "image": "assets/film-cards-canonical/36.webp",
     "blessing": "願妳遇見自己真心喜歡的事時，眼睛還是會立刻亮起來。"
   },
   {
@@ -292,7 +292,7 @@ window.NINI_FILM_SCENES = [
     "chapter": 5,
     "start": 138,
     "title": "奔向花海",
-    "image": "assets/film-cards-male-v3/37.webp",
+    "image": "assets/film-cards-canonical/37.webp",
     "blessing": "願妳聽見心裡想去的方向時，有一整片花海值得奔向。"
   },
   {
@@ -340,7 +340,7 @@ window.NINI_FILM_SCENES = [
     "chapter": 6,
     "start": 166,
     "title": "生日紀念",
-    "image": "assets/film-cards-male-v3/43.webp",
+    "image": "assets/film-cards-canonical/43.webp",
     "blessing": "願每一年都留下幾張讓妳回頭會笑的照片，記得自己被溫柔對待過。"
   },
   {
