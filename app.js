@@ -279,7 +279,7 @@ $('download-card').addEventListener('click',async()=>{
   const button=$('download-card');button.disabled=true;$('card-status').textContent='正在把星光收進紀念卡…';
   try {
     await document.fonts.ready;
-    const photo=new Image();photo.src='assets/memory.jpg';await photo.decode();
+    const photo=new Image();photo.src='assets/memory-male-v3.jpg';await photo.decode();
     const canvas=document.createElement('canvas');canvas.width=1200;canvas.height=1570;
     const ctx=canvas.getContext('2d');if(!ctx)throw new Error('Canvas unavailable');
     ctx.fillStyle='#f7f2e9';ctx.fillRect(0,0,1200,1570);ctx.strokeStyle='#c6ad82';ctx.lineWidth=2;ctx.strokeRect(35,35,1130,1500);

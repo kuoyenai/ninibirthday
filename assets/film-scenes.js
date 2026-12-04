@@ -52,7 +52,7 @@ window.NINI_FILM_SCENES = [
     "chapter": 1,
     "start": 20,
     "title": "走過四季",
-    "image": "assets/film-cards/07.webp",
+    "image": "assets/film-cards-male-v3/07.webp",
     "blessing": "願每一季都有妳喜歡的風景，熟悉的地方也能讓妳看見新鮮事。"
   },
   {
@@ -76,7 +76,7 @@ window.NINI_FILM_SCENES = [
     "chapter": 1,
     "start": 32,
     "title": "旅途的起點",
-    "image": "assets/film-cards/10.webp",
+    "image": "assets/film-cards-male-v3/10.webp",
     "blessing": "願每一次出發，妳都有走第一步的勇氣和慢慢找路的餘裕。"
   },
   {
@@ -84,7 +84,7 @@ window.NINI_FILM_SCENES = [
     "chapter": 2,
     "start": 36,
     "title": "向夕陽奔跑",
-    "image": "assets/film-cards/11.webp",
+    "image": "assets/film-cards-male-v3/11.webp",
     "blessing": "願妳偶爾追著夕陽跑，把心裡的煩惱留給一路吹過來的風。"
   },
   {
@@ -116,7 +116,7 @@ window.NINI_FILM_SCENES = [
     "chapter": 2,
     "start": 48,
     "title": "陪妳慢慢走",
-    "image": "assets/film-cards/15.webp",
+    "image": "assets/film-cards-male-v3/15.webp",
     "blessing": "願陪妳散步的人懂得等妳。想停下來看湖時，還有時間多看一會兒。"
   },
   {
@@ -132,7 +132,7 @@ window.NINI_FILM_SCENES = [
     "chapter": 2,
     "start": 54,
     "title": "停下也沒關係",
-    "image": "assets/film-cards/17.webp",
+    "image": "assets/film-cards-male-v3/17.webp",
     "blessing": "願累了的妳能安心休息，把沒做完的事，留給睡飽的明天。"
   },
   {
@@ -148,7 +148,7 @@ window.NINI_FILM_SCENES = [
     "chapter": 3,
     "start": 60,
     "title": "十二月十日",
-    "image": "assets/film-cards/19.webp",
+    "image": "assets/film-cards-male-v3/19.webp",
     "blessing": "祝妳十二月十日快樂。願這一年有更多能放心笑出聲的好時刻。"
   },
   {
@@ -172,7 +172,7 @@ window.NINI_FILM_SCENES = [
     "chapter": 3,
     "start": 72,
     "title": "今晚晚一點睡",
-    "image": "assets/film-cards/22.webp",
+    "image": "assets/film-cards-male-v3/22.webp",
     "blessing": "願妳有幾個捨不得睡的夜晚，陪著喜歡的人，聊到窗外只剩星星。"
   },
   {
@@ -180,7 +180,7 @@ window.NINI_FILM_SCENES = [
     "chapter": 3,
     "start": 76,
     "title": "迷路的小插曲",
-    "image": "assets/film-cards/23.webp",
+    "image": "assets/film-cards-male-v3/23.webp",
     "blessing": "願迷路時也能遇見可愛的小事，回想起來，連繞的路都值得。"
   },
   {
@@ -236,7 +236,7 @@ window.NINI_FILM_SCENES = [
     "chapter": 4,
     "start": 108,
     "title": "熟悉的旋律",
-    "image": "assets/film-cards/30.webp",
+    "image": "assets/film-cards-male-v3/30.webp",
     "blessing": "願妳一聽見熟悉的旋律，就找到曾陪自己走過漫長日子的那份踏實。"
   },
   {
@@ -244,7 +244,7 @@ window.NINI_FILM_SCENES = [
     "chapter": 4,
     "start": 114,
     "title": "這一次一起唱",
-    "image": "assets/film-cards/31.webp",
+    "image": "assets/film-cards-male-v3/31.webp",
     "blessing": "願妳想唱就唱，還有人願意和妳唱完最後一句。"
   },
   {
@@ -252,7 +252,7 @@ window.NINI_FILM_SCENES = [
     "chapter": 5,
     "start": 120,
     "title": "把祝福捧給妳",
-    "image": "assets/film-cards/32.webp",
+    "image": "assets/film-cards-male-v3/32.webp",
     "blessing": "願妳收到的祝福也能送回給自己，在需要打氣時，想得起自己有多努力。"
   },
   {
@@ -268,7 +268,7 @@ window.NINI_FILM_SCENES = [
     "chapter": 5,
     "start": 129,
     "title": "旅途的微光",
-    "image": "assets/film-cards/34.webp",
+    "image": "assets/film-cards-male-v3/34.webp",
     "blessing": "願妳記得那些旅途中的微光，尤其是一路走來，妳也替自己點亮過的。"
   },
   {
@@ -276,7 +276,7 @@ window.NINI_FILM_SCENES = [
     "chapter": 5,
     "start": 131.25,
     "title": "日常的微光",
-    "image": "assets/film-cards/35.webp",
+    "image": "assets/film-cards-male-v3/35.webp",
     "blessing": "願平凡的一天也有一杯熱茶、一個擁抱，以及能放心待著的角落。"
   },
   {
@@ -292,7 +292,7 @@ window.NINI_FILM_SCENES = [
     "chapter": 5,
     "start": 138,
     "title": "奔向花海",
-    "image": "assets/film-cards/37.webp",
+    "image": "assets/film-cards-male-v3/37.webp",
     "blessing": "願妳聽見心裡想去的方向時，有一整片花海值得奔向。"
   },
   {
@@ -340,7 +340,7 @@ window.NINI_FILM_SCENES = [
     "chapter": 6,
     "start": 166,
     "title": "生日紀念",
-    "image": "assets/film-cards/43.webp",
+    "image": "assets/film-cards-male-v3/43.webp",
     "blessing": "願每一年都留下幾張讓妳回頭會笑的照片，記得自己被溫柔對待過。"
   },
   {
